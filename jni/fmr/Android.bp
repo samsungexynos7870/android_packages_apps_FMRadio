@@ -25,6 +25,12 @@ cc_library_shared {
     srcs: select(soong_config_variable("libfmjni", "vendor"), {
         "qcom": [":libfmjni-qcom-srcs"],
         "slsi": [":libfmjni-slsi-srcs"],
+        "brcm": [
+            "fmr_core.cpp",
+            "fmr_err.cpp",
+            "libfm_jni.cpp",
+            ":libfmjni-brcm-srcs",
+        ],
         default: [
             "fmr_core.cpp",
             "fmr_err.cpp",
@@ -38,6 +44,7 @@ cc_library_shared {
     ] + select(soong_config_variable("libfmjni", "vendor"), {
         "qcom": ["libfmjni-qcom-headers"],
         "slsi": ["libfmjni-slsi-headers"],
+        "brcm": ["libfmjni-brcm-headers"],
         default: [],
     }),
 
@@ -49,4 +56,10 @@ cc_library_shared {
         "libmedia",
         "libnativehelper",
     ],
+}
+
+cc_library_headers {
+    name: "libfmjni-brcm-headers",
+
+    export_include_dirs: ["."],
 }
