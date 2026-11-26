@@ -301,6 +301,8 @@ public class FmService extends Service implements FmRecorder.OnRecorderStateChan
     private static OnExitListener sExitListener = null;
     // The latest status for mute/unmute
     private boolean mIsMuted = false;
+    // Device-selected Broadcom HCI FM backend.
+    private boolean mBcmHci = false;
 
     // Audio Patch
     private AudioPatch mAudioPatch = null;
@@ -706,6 +708,14 @@ public class FmService extends Service implements FmRecorder.OnRecorderStateChan
     private boolean powerUp(float frequency) {
         if (mPowerStatus == POWER_UP) {
             return true;
+        }
+        if (mBcmHci) {
+            BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+            if (adapter == null || !adapter.isEnabled()) {
+                Log.w(TAG, "powerUp: Bluetooth is not enabled");
+                mPowerStatus = POWER_DOWN;
+                return false;
+            }
         }
         if (!mWakeLock.isHeld()) {
             mWakeLock.acquire();
@@ -1357,6 +1367,8 @@ public class FmService extends Service implements FmRecorder.OnRecorderStateChan
     public void onCreate() {
         super.onCreate();
         mContext = getApplicationContext();
+        mBcmHci = getResources().getBoolean(R.bool.config_bcmHciFm);
+        FmNative.init(mBcmHci);
         mAudioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         mMediaButtonIntentReceiver.setMediaHandleListener(listener);
         IntentFilter filter = new IntentFilter(Intent.ACTION_MEDIA_BUTTON);
