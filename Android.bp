@@ -23,7 +23,10 @@ android_app {
     platform_apis: true,
     privileged: true,
 
-    jni_libs: ["libfmjni"],
+    jni_libs: [
+        "libfmjni",
+        "libfmjni_bcm_hci",
+    ],
 
     required: [
         "privapp_whitelist_com.android.fmradio.xml",

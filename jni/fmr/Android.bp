@@ -63,3 +63,30 @@ cc_library_headers {
 
     export_include_dirs: ["."],
 }
+
+cc_library_shared {
+    name: "libfmjni_bcm_hci",
+
+    srcs: [
+        "bcm_hci/BcmFmRadio.cpp",
+        "bcm_hci/RdsDecoder.cpp",
+        "bcm_hci/FmJni.cpp",
+    ],
+
+    header_libs: [
+        "jni_headers",
+    ],
+
+    shared_libs: [
+        "liblog",
+    ],
+
+    cpp_std: "c++17",
+    compile_multilib: "both",
+
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

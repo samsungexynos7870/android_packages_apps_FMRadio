@@ -20,9 +20,19 @@ package com.android.fmradio;
  * This class define FM native interface, will description FM native interface
  */
 public class FmNative {
-    static {
-        System.loadLibrary("fmjni");
+    private static boolean sLoaded;
+
+    static synchronized void init(boolean bcmHci) {
+        if (!sLoaded) {
+            System.loadLibrary(bcmHci ? "fmjni_bcm_hci" : "fmjni");
+            sLoaded = true;
+        }
     }
+
+    // Only called on the opt-in HCI backend; legacy JNI implementations do not
+    // have to export these entry points.
+    static native boolean setBcmVolume(int volume);
+    static native boolean isBcmPowered();
 
     /**
      * Open FM device, call before power up
