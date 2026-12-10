@@ -31,6 +31,12 @@ cc_library_shared {
             "libfm_jni.cpp",
             ":libfmjni-brcm-srcs",
         ],
+        "a6lte": [
+            "fmr_core.cpp",
+            "fmr_err.cpp",
+            "libfm_jni.cpp",
+            ":libfmjni-a6lte-srcs",
+        ],
         default: [
             "fmr_core.cpp",
             "fmr_err.cpp",
@@ -45,6 +51,7 @@ cc_library_shared {
         "qcom": ["libfmjni-qcom-headers"],
         "slsi": ["libfmjni-slsi-headers"],
         "brcm": ["libfmjni-brcm-headers"],
+        "a6lte": ["libfmjni-brcm-headers"],
         default: [],
     }),
 
